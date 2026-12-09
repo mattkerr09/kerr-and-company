@@ -31,6 +31,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check public files for internal notes
         run: python3 -I scripts/check_no_internal_notes.py
+      - name: Check the repo for private file paths
+        run: python3 -I scripts/test_no_private_paths_in_repo.py
       - name: Stage public files only
         run: python3 scripts/stage_public.py _site
       - uses: actions/configure-pages@v5

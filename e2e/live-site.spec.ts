@@ -222,8 +222,7 @@ test.describe('live site contract', () => {
 
   test('no page advertises an absolute local filesystem path', async () => {
     test.setTimeout(120_000);
-    // Shipped once already: an og:image rendered from a Path object became
-    // content="/Users/matthewkerr/...".
+    // An og:image once shipped as a meta tag whose content is a local file path.
     const leaks: string[] = [];
     for (const p of PAGES) {
       if (/\/Users\/[a-z]/i.test(await body(p))) leaks.push(p);

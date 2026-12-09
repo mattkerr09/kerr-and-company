@@ -9,12 +9,12 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import os
 from pathlib import Path
 import re
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = Path('/Users/matthewkerr/ops/search/measurements/local-sweep')
 DATE = '2026-11-11'
 BASE = 'https://builtbykerr.com/'
 EXISTING = ('plumber', 'roofing-company', 'dentist', 'electrician', 'hvac-company',
@@ -391,7 +391,7 @@ PAGES = [
 ]
 
 
-def load_data(page, directory=DATA):
+def load_data(page, directory):
     return json.loads((directory / f"{page['source']}-west-michigan-{DATE}.json").read_text())
 
 
@@ -554,10 +554,16 @@ def sitemap():
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        usage='%(prog)s [--check] --data DIR, or set KERR_SWEEP_DIR',
+    )
     parser.add_argument('--check', action='store_true')
-    parser.add_argument('--data-dir', type=Path, default=DATA)
+    parser.add_argument('--data', '--data-dir', dest='data_dir', type=Path, metavar='DIR',
+                        default=os.environ.get('KERR_SWEEP_DIR') or None)
     args = parser.parse_args()
+    if args.data_dir is None:
+        parser.exit(2, parser.format_usage())
     outputs = {Path('articles') / filename(p): render(p, load_data(p, args.data_dir)) for p in PAGES}
     outputs[Path('sitemap.xml')] = sitemap()
     if args.check:

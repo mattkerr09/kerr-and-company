@@ -7,15 +7,20 @@ from html.parser import HTMLParser
 import html
 import itertools
 import json
+import os
 from pathlib import Path
 import re
 import statistics
 import sys
 import xml.etree.ElementTree as ET
 
+# Isolated mode leaves the script directory off the import path.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_trade_pages as build
 
 ROOT = build.ROOT
+SWEEP_DIR = os.environ.get('KERR_SWEEP_DIR')
+DATA_DIR = Path(SWEEP_DIR) if SWEEP_DIR else None
 ERRORS = []
 
 
@@ -105,7 +110,7 @@ def raw_value(data, label):
     return value
 
 
-def check_summary(data, path):
+def check_summary(data, path, directory):
     records = data['rows']
     readable = [r for r in records if r.get('read')]
     summary = data['summary']
@@ -132,7 +137,7 @@ def check_summary(data, path):
                 f'{path}: source homepage count disagrees: {key}')
     for town in data['towns']:
         town_slug = re.sub(r'[^a-z0-9]+', '-', town['town'].lower())
-        source = build.DATA / f"{data['trade'].replace(' ', '-')}-{town_slug}-{build.DATE}.json"
+        source = directory / f"{data['trade'].replace(' ', '-')}-{town_slug}-{build.DATE}.json"
         saved = json.loads(source.read_text())
         require(saved['listings'] == town['listings'] and saved['summary'] == town['summary'],
                 f'{path}: regional town summary differs from saved town file: {town["town"]}')
@@ -143,12 +148,16 @@ def run():
     trades = sorted(ROOT.glob('articles/*-websites-west-michigan.html'))
     require(len(trades) == 20, 'Expected exactly twenty trade articles')
     sources = {path: path.read_text() for path in ROOT.glob('articles/*.html')}
+    directory = DATA_DIR if DATA_DIR is not None and DATA_DIR.is_dir() else None
     all_names = set()
-    for page in build.PAGES:
-        for path in build.DATA.glob(f"{page['source']}-*-{build.DATE}.json"):
-            data = json.loads(path.read_text())
-            all_names.update(normalize(r.get('name') or '') for r in data.get('rows', []))
-    all_names.discard('')
+    if directory is None:
+        print('KERR_SWEEP_DIR not set: skipping the data checks')
+    else:
+        for page in build.PAGES:
+            for path in directory.glob(f"{page['source']}-*-{build.DATE}.json"):
+                data = json.loads(path.read_text())
+                all_names.update(normalize(r.get('name') or '') for r in data.get('rows', []))
+        all_names.discard('')
     questions_seen = {}
     word_counts = {}
     all_titles = build.titles()
@@ -168,28 +177,28 @@ def run():
         if path not in pages:
             continue
         page = pages[path]
-        data = build.load_data(page)
-        check_summary(data, path.name)
         reader = Reader()
         reader.feed(source)
         word_counts[path.name] = body_words(source)
         require(word_counts[path.name] >= 1000, f'{path.name}: fewer than 1000 body words')
         require(not reader.unbound, f'{path.name}: numeric text without a source binding: {reader.unbound}')
         labels = Counter(label for label, _ in reader.claims)
-        for label, actual in reader.claims:
-            try:
-                require(float(actual) == raw_value(data, label),
-                        f'{path.name}: count differs from JSON: {label}={actual}')
-            except (KeyError, ValueError, StopIteration):
-                ERRORS.append(f'{path.name}: invalid count: {label}={actual}')
+        if directory is not None:
+            data = build.load_data(page, directory)
+            check_summary(data, path.name, directory)
+            for label, actual in reader.claims:
+                try:
+                    require(float(actual) == raw_value(data, label),
+                            f'{path.name}: count differs from JSON: {label}={actual}')
+                except (KeyError, ValueError, StopIteration):
+                    ERRORS.append(f'{path.name}: invalid count: {label}={actual}')
+            require(all(labels['town:' + t['town']] == 1 for t in data['towns']),
+                    f'{path.name}: missing or duplicate town counts')
+            visible = ' ' + normalize(' '.join(reader.visible)) + ' '
+            for name in sorted(all_names):
+                require(' ' + name + ' ' not in visible,
+                        f'{path.name}: a measured business name appears in visible text: {name}')
         require(set(build.MEASURES) <= labels.keys(), f'{path.name}: a measured finding is missing')
-        require(all(labels['town:' + t['town']] == 1 for t in data['towns']),
-                f'{path.name}: missing or duplicate town counts')
-        visible = ' '.join(reader.visible)
-        normalized = ' ' + normalize(visible) + ' '
-        for name in sorted(all_names):
-            require(' ' + name + ' ' not in normalized,
-                    f'{path.name}: a measured business name appears in visible text: {name}')
         banned = r'\b(?:tap_to_call|business_schema|dollar_figure|html_kb|towns_named|rows|fields|signals|entries|clients?)\b'
         require(not re.search(banned, source, re.I), f'{path.name}: banned internal or demonstration wording')
         require(not re.search('[\u2013\u2014]', source), f'{path.name}: en or em dash')
@@ -258,7 +267,8 @@ def run():
             print('FAIL: ' + error)
         print(f'FAILED: {len(ERRORS)} checks')
         return 1
-    print(f'OK: twelve pages; source counts checked; {len(questions_seen)} unique trade FAQ questions; '
+    source_summary = 'source counts checked; ' if directory is not None else ''
+    print(f'OK: twelve pages; {source_summary}{len(questions_seen)} unique trade FAQ questions; '
           f'{len(sources)} articles compared')
     return 0
 

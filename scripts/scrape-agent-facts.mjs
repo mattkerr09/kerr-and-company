@@ -10,8 +10,8 @@
  * "50% to start" for a card that now offers $149/mo. The factbase was built the
  * right way and went stale because REBUILDING IT WAS SOMETHING TO REMEMBER.
  *
- * Run:  node scripts/scrape-agent-facts.mjs
- * Then: cd ~/ops/lead-agent && npx wrangler deploy
+ * Run node scripts/scrape-agent-facts.mjs,
+ * then redeploy the lead agent worker (see its own repository).
  * e2e/agent-facts.spec.ts fails when the shipped facts disagree with the page.
  */
 import { chromium } from 'playwright';

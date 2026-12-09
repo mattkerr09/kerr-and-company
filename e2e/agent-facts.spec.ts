@@ -17,8 +17,8 @@ import { test, expect, request } from '@playwright/test';
  * running in production is a week old.
  *
  * When it fails:
- *     node scripts/scrape-agent-facts.mjs
- *     cd ~/ops/lead-agent && npx wrangler deploy
+ *     Run node scripts/scrape-agent-facts.mjs,
+ *     then redeploy the lead agent worker (see its own repository).
  */
 const SITE  = 'https://builtbykerr.com';
 const AGENT = 'https://kerr-lead-agent.kerrco.workers.dev';
@@ -52,8 +52,8 @@ test('the deployed assistant knows the prices the live page shows', async ({ pag
   }
 
   expect(drift,
-    'the assistant is quoting terms this page no longer shows. Re-scrape and ' +
-    'redeploy: node scripts/scrape-agent-facts.mjs, then wrangler deploy in ~/ops/lead-agent.'
+    'the assistant is quoting terms this page no longer shows. Run node scripts/scrape-agent-facts.mjs, ' +
+    'then redeploy the lead agent worker (see its own repository).'
   ).toEqual([]);
 });
 
