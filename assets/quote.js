@@ -1,24 +1,4 @@
-/* Price-it-yourself, for every service.
- *
- * WHY THIS FILE EXISTS. The homepage has had a working configurator for
- * websites and Matthew asked for the same on every product: "do that for every
- * product to make it as easy for the customer as possible." Five other services
- * publish prices as static cards, so a visitor to /services/seo can read four
- * numbers but cannot find out what THEIR job costs without emailing.
- *
- * ⚠️ ONE TABLE, LOADED BY EVERY PAGE — AND THAT IS THE POINT, NOT A TIDINESS
- * PREFERENCE. This portfolio has shipped the same bug three times: a price that
- * lives on more than one surface, changed on one of them. The automation build
- * price alone currently appears on SEVEN pages including a published
- * "what agencies charge" article. A configurator that carried its own copy of
- * those numbers would make it eight. Every figure below is the number already
- * rendered in that service's cards; if a price changes, it changes here and the
- * live-site price-consistency test is what catches any card left behind.
- *
- * Mount by putting <div class="quote" data-quote="seo"></div> on a page and
- * loading this file. Unknown or missing key renders nothing rather than a
- * broken widget — a quote tool that guesses is worse than no quote tool.
- */
+/* Quote widgets share one price table so their estimates agree across pages. */
 (function () {
   "use strict";
 

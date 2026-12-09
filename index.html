@@ -116,18 +116,7 @@
   </script>
 
   <style>
-/* TYPE SCALE, imposed 2026-08-14.
-   This stylesheet had 31 distinct plain rem font-sizes — 0.85, 0.86, 0.88, 0.89,
-   0.9, 0.92, 0.93, 0.94, 0.95, 0.96 among them. Ten values inside a 0.11rem band
-   is not a design decision, it is drift: every one was chosen locally to look
-   right next to its neighbour and nothing kept the set coherent.
-   Measured against the bar Matthew set, the whole of linear.app renders 14
-   distinct sizes and cursor.com 16; this page rendered 32 and its leaf text used
-   47 size/weight pairs.
-   Eight steps now, ratio about 1.18 through the reading range and wider at the
-   display end. Every previous value was within 0.05rem of a step, so nothing
-   moved more than roughly 0.8px at a 16px root. The nine clamp() display sizes
-   are deliberate responsive type and were left alone. */
+/* A shared type scale keeps text sizes consistent while responsive headings still scale with the screen. */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
@@ -264,12 +253,7 @@
        screenshot check passes because the layout is perfect. */
     #kc-agent { position: fixed; right: var(--s4); bottom: var(--s4); z-index: 90;
       font-family: var(--sans); }
-    /* ⚠️ NO background/color HERE. This button said `background:var(--accent);
-       color:#fff`, which is the exact line the BUTTON CONTRAST note above exists
-       to prevent: --accent is near-WHITE in the dark theme, so the label measured
-       1.05:1 — invisible, and the thing Matthew reported. It now joins the
-       per-theme group with every other accent button, so it cannot drift from
-       them again. */
+    /* The assistant button shares the theme colors used by other buttons so its label stays readable. */
     #kc-agent-toggle { display:inline-flex; align-items:center; gap:.5rem; min-height:44px;
       padding:.7rem 1.1rem; border-radius:100px; cursor:pointer; border:1px solid transparent;
       font-size:.88rem; font-weight:500; letter-spacing:-0.01em;
@@ -575,28 +559,7 @@
        rhythm instead of falling back to the default ground. */
     body > section { position: relative; }
 
-    /* ── ALTERNATING GROUNDS ────────────────────────────────────────────
-       Matthew: "there is too much black and the backgrounds dont contrast as
-       good as they could... really make each part of a page feel like its own
-       part." Both are the same defect and the measurement is unambiguous.
-
-       The four "distinct" grounds I shipped were #0B0B0C, #101012 and #141416
-       plus one inverted panel. Contrast ratios between the three darks: 1.04 and
-       1.03. That is invisible. Only the inverted panel registered, at 17.61 —
-       and it was the one section that felt like its own place, which is exactly
-       what he noticed.
-
-       Shades of black CANNOT fix this. Luminance compresses at the dark end:
-       even lifting the ramp to #0E0E11 -> #212127 buys a total span of 1.20,
-       still below perceptible. I measured that before abandoning the approach
-       rather than tuning hex values until it looked done.
-
-       So the page alternates instead — every EVEN section inverts, in both
-       themes. Half the page stops being black, each section announces itself
-       without a single new hue, and the rhythm survives a section being added
-       because it is positional. This is what Lemon Squeezy does with white,
-       tinted and purple panels; monochrome just means our version swaps value
-       instead of hue. */
+    /* Alternating light and dark sections makes their edges easier to see in both themes. */
     
     
     
@@ -605,12 +568,7 @@
     
     
     
-    /* Buttons and CTAs were NOT in the inversion rules, so when #packages
-       flipped they kept their dark-ground greys and landed at 1.97:1 on a light
-       panel — seven strings, in both themes. That is precisely the "text I still
-       have a hard time reading cus of its background" Matthew reported, and the
-       contrast checker only caught it because the ground under them is now a
-       known colour instead of a video or a transparent stack. */
+    /* Buttons and links use the colors of the inverted section behind them to keep their labels readable. */
     
     
     
@@ -833,23 +791,7 @@
     @media (max-width:860px){ .cfg{grid-template-columns:1fr}
       .cfg-out{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:var(--s6)} }
 
-    /* ── PROOF STRIP ────────────────────────────────────────────────────────
-       #why measured as the weakest section on the page: 1,483px, 371 words,
-       ZERO interactive elements and ZERO media — a larger undifferentiated wall
-       than the FAQ was before it became accordions. Its most persuasive facts
-       were buried mid-sentence in body copy: "$3.82 per lead" and the spend
-       behind it read at the same weight as the words around them.
-       Every reference in the set sets its hard numbers as display type, because
-       a figure is the one thing a skimming reader stops for. So the numbers come
-       out of the prose and go above it.
-
-       ONLY FIRST-PARTY MEASURED FIGURES ARE IN HERE, and the omissions are the
-       point. "3 provisional patents" appears on five pages of this site and the
-       board records it as UNCONFIRMED — amplifying an unverified claim into
-       48px type is how a small overstatement becomes the thing a client quotes
-       back at you. It stays in body copy until Matthew confirms it. The three
-       figures used all come from one linked case study that shows its own
-       arithmetic: 47 leads, $3.82 each, $179 spent. */
+    /* The proof strip uses figures from a linked case study so readers can check the math. */
     /* auto-fit put three across and dropped the fourth onto a row of its own,
        which reads as a bug rather than a layout. Four figures want four columns
        or two rows of two — never 3+1. */
@@ -897,20 +839,7 @@
     @media (prefers-reduced-motion: reduce){ .svc-ico { transition: none; }
       .svc:hover .svc-ico { transform:none; } }
 
-    /* ── DEAD SPACE AND VIDEO SIZE ──────────────────────────────────────────
-       Matthew: "there is way too much dead space... make the videos take up
-       more of the screen." Measured at 1440: the container was 1,120px, so
-       sections painted across 78% of the window and 320px sat empty at the
-       sides. Five of the six product videos rendered at 486px — 34% of the
-       screen — for a studio whose whole argument is the things it has shipped.
-
-       Container to 1,280px (89%). The reading measure is unaffected: prose is
-       capped separately at 660px by .section-head and 68ch elsewhere, so the
-       extra width goes to cards, tables and media, which is where it was
-       missing. Widening a paragraph would have been the wrong fix.
-
-       The product videos are the strongest asset on the page and were the
-       smallest thing on it. Two across instead of three, and taller. */
+    /* The wider container gives cards and videos more room while text keeps its own width limit. */
     .shipwall-row { gap: var(--s6) var(--s6); }
     .shipwall-row > * { flex: 1 1 calc(50% - var(--s6)); min-width: 340px; }
     .shipwall-row .mockup-scroll,
@@ -1139,11 +1068,7 @@
     .ex-lede { font-size:1rem; color:var(--ink); margin:0 0 var(--s4); max-width:62ch; }
     .ex-lede span { display:block; font-size:.88rem; color:var(--ink-3); margin-top:.4rem; line-height:1.6; }
     .ex-grid { display:grid; gap:var(--s4); grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); }
-    /* ⚠️ SHOW THE WEBSITES. These were three text cards with ZERO images, on a
-       page whose real work appears as video thumbnails in browser chrome. Matthew
-       scrolled past them twice and said the demos were not there — they were, and
-       they did not look like websites, which is the same thing from the only side
-       that counts. A portfolio of websites has to show the websites. */
+    /* Screenshots make the example sites easy to spot on the page. */
     .ex-shot { display:block; border-radius:9px; overflow:hidden; border:1px solid var(--line);
       margin-bottom:var(--s3); background:var(--surface-2, rgba(255,255,255,.04)); line-height:0; }
     .ex-shot img { width:100%; height:auto; display:block; transition:transform .35s ease; }
@@ -1156,29 +1081,13 @@
     .ex strong { font-family:var(--serif); font-size:1.125rem; color:var(--ink); letter-spacing:-.01em; }
     .ex em { font-style:normal; font-size:0.88rem; color:var(--ink-3); line-height:1.55; margin-top:.15rem; }
     .ex-go { font-size:0.78rem; color:var(--ink-2); margin-top:.6rem; }
-    /* ⚠️ THE PAYMENT OPTION IS PART OF THE PRICE, NOT A FOOTNOTE TO IT.
-       This began as a second line in .pkg-split at .76rem grey — technically
-       "next to" the price and read by nobody, because a smaller, dimmer line
-       under a number is subtext and subtext is what people skip. Matthew:
-       "all bnpl numbers need to be right next to the price and not below in
-       subtext… and say its theirs forever".
-       So it sits tight to the number, the payment figure itself is bold at the
-       body size, and every one of them ends in ownership — which is the actual
-       objection a monthly figure raises. */
+    /* The payment amount sits beside the price so readers can see both at once. */
     .pkg-alt { font-size:0.78rem; color:var(--ink-3); margin:calc(var(--s1) * -1) 0 var(--s2);
       line-height:1.5; letter-spacing:-0.005em; }
     .pkg-alt b { color:var(--ink-2); font-weight:600; }
     .pkg-split { font-size:0.78rem; color:var(--ink-3); margin:calc(var(--s1) * -1) 0 var(--s2);
       letter-spacing:-0.005em; }
-    /* ⚠️ HOW IT IS PAID SITS WITH THE PRICE, NOT UNDER IT IN GREY.
-       Matthew, five times: "bnpl right next to it and not in sub text." On this
-       site the terms were not subtext — they were ABSENT from the cards entirely
-       and lived only in the project agreement, which nobody reads before deciding
-       whether they can afford something.
-       A price answers "how much". It does not answer "can I do this", and that is
-       the question that stops people. So the terms are part of the price block:
-       same container, no scroll between them, accent-weighted rather than the
-       grey a reader's eye is trained to skip. */
+    /* Payment terms share the price block so readers can see them without scrolling. */
     .payline { margin-top: .3rem; font-size: 0.78rem; font-weight: 600;
       color: var(--a3); letter-spacing: -.005em; }
     :root[data-theme="light"] .payline { color: #8a5f14; }
@@ -1417,15 +1326,6 @@
     .svc:hover .go { color: var(--ink); }
     @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} .js .reveal{opacity:1;transform:none;transition:none;} .eyebrow::before{animation:none;} }
   
-/* ============================================================
-   Design pass, 2026-08-14, toward the Cursor / Raycast / Warp /
-   Linear tier Matthew set as the bar. Measured against those four
-   rather than guessed: Warp uses ONE display face at one weight and
-   has zero saturated colour above the fold; Linear runs 2 families
-   and 3 weights on uniform 128px section padding; Cursor's h1 is
-   only 26px because a product mockup carries the fold. What they
-   share is restraint, and this page had none of it.
-   ============================================================ */
 
 /* One icon language, and it is not emoji. Nineteen full-colour Apple
    emoji were doing icon duty here — 6 .svc-ic, 12 .why-card .wi, 1
@@ -1452,17 +1352,7 @@
 
 /* The h1 was only 1.12x the section titles, so nothing dominated the
    fold. Widened to about 2.1x without growing it on mobile. */
-/* Ceiling 5rem -> 3.4rem on 2026-08-18. Measured, not guessed: this rendered at
-   80.0px at 1440x900, the largest headline in the portfolio, against a
-   reference band of 38-56px taken from the six sites Matthew pointed at
-   (set.space 39, getfernand 38, framer ~40, arrakis 56). The survey calls the
-   oversized hero the single loudest AI tell we have.
-   Only the CEILING moves. The 2.3rem floor and the 6.4vw middle term are
-   untouched, so nothing below ~850px viewport changes at all.
-   3.4rem = 54.4px, near the top of the band — this is a direct-response
-   services page and can carry more weight than the holding-company page at
-   43.2px. A browser check measures the RENDERED
-   size because the clamp maximum alone gives only the upper limit. */
+/* Capping the headline size keeps it in proportion on wide screens while the phone size stays the same. */
 .hero h1 { font-size: clamp(2.3rem, 6.4vw, 3.4rem); }
 .section-title,
 .contact-card h2,
@@ -1502,15 +1392,7 @@
 .pkg-tag { color: color-mix(in srgb, var(--bg) 92%, var(--ink)) !important; }
 
 
-    /* ── PRODUCTS FILL THE PAGE ─────────────────────────────────────────────
-       Matthew: "for the products we shipped, we need to make it fill up more of
-       the page, so make both the website bigger and the writing bigger."
-       Measured: the article was 1,200px wide but its grid ran 520px + 520px, so
-       160px of the widest block on the page went to a gap between two columns,
-       and body copy sat at 16px — the same size as a footnote, on the six
-       things this studio is actually selling.
-       The visual now takes the larger share (it is the evidence), the gap comes
-       down, and the copy steps up to 17.5px with a longer measure. */
+    /* The product grid gives the image more room and keeps the text large enough to read. */
     /* .product-visual carries order:2, so it lands in the SECOND grid column —
        my first attempt put the larger track on column one and made the TEXT
        wider instead of the screenshot. Grid tracks are positional; `order` moves
@@ -1585,23 +1467,7 @@
     }
 
 
-    /* ── PANELS THAT KEEP THEIR OWN GROUND INSIDE AN INVERTED SECTION ───────
-       Matthew: "there is too much white space on the How It Works section, and
-       it is hard to read." The second half measured at a contrast ratio of 1.1
-       — text essentially the same colour as what it sits on.
-
-       Cause: #easy inverts, so the section rule sets body text to a DARK colour,
-       which is right for the light panel. But .split-idx and .split-panel set
-       their own background of var(--bg), which in dark theme is also dark. Dark
-       text on a dark panel, inside a light section. Every rule involved was
-       individually correct.
-
-       MY CONTRAST CHECKER MISSED ALL OF IT and reported zero failures, because
-       it compares each element's colour against its OWN computed
-       background-color — which for these <p> elements is transparent. It never
-       walks up to the ancestor actually painting behind them. That is the same
-       defect as reading a section ground from a computed string: it measures
-       the element, not the pixels. Matthew found this by looking at it. */
+    /* Cards with their own background need matching text colors even inside an inverted section. */
     
     
     
@@ -1633,22 +1499,7 @@
     }
 
 
-    /* ── THE 660px TRAP ─────────────────────────────────────────────────────
-       Matthew: "it literally looks worse." He was right and the cause was mine.
-       .section-head carries max-width:660px, which is correct for a heading and
-       a lede — that is a reading measure. But I inserted the proof strip and the
-       split panel INSIDE it, so both rendered at 644px inside a 1,248px
-       container: 53% of the available width, hard left, with 468px of dead space
-       beside them. Live since I shipped each one.
-
-       Every measurement I took said the container was 1,248px and the cards were
-       1,170px, and both were true — I never measured the two blocks I had just
-       added. It took looking at the page.
-
-       Fixing the container rather than moving markup, because this cannot
-       recur: .section-head no longer constrains anything, and the reading
-       measure moves onto the text elements that actually want it. Any block
-       added to a section head from now on spans the section. */
+    /* Limit the width of heading text so other blocks in the section can span the full width. */
     .section-head { max-width: none; }
     .section-head > .eyebrow,
     .section-head > .kicker,
@@ -1668,14 +1519,7 @@
     @media (max-width: 640px){ .svc-grid { grid-template-columns: 1fr; } }
 
 
-    /* ── THE PRODUCT SHOTS WERE BEING CROPPED ───────────────────────────────
-       Matthew: "still they are being cut off." object-fit:cover fills the box by
-       cropping whatever does not fit, so a 1440-wide site screenshot in a 562px
-       box lost its left and right edges — outlier.host's headline rendered as
-       "ost powerful AI". cover is right for a photo where the subject is central
-       and wrong for a screenshot, where the edges ARE the content.
-       contain shows the whole frame; anchored to the top so the shot starts at
-       the site's header rather than floating in the middle of the box. */
+    /* Top-aligned screenshots show the full frame so the edges remain visible. */
     /* The shots were cropped: object-fit:cover fills the box by cutting whatever
        does not fit, so outlier.host's headline rendered as "ost powerful AI".
        TWO ATTEMPTS AT contain BOTH RENDERED THE VIDEO BLANK — with height:auto
@@ -1715,19 +1559,7 @@
     
 
 
-    /* ── 21 STRINGS AT 1.89 ON THE LIVE SITE ────────────────────────────────
-       Found by the pixel checker, filtered to elements big enough for the modal
-       method to be reliable (>4,000px and a ground covering >45% of the box —
-       it lies on small elements and on anything over video). All 21 shared one
-       colour: rgb(68,68,69) on rgb(20,20,22). Dark on dark, plainly unreadable,
-       and exactly what Matthew kept reporting while my old checker said clean.
-
-       They are #fit's two lists and #faq's questions. Both sections invert, so
-       the section rule set their text dark for a light panel — but these
-       elements sit on their own DARK card inside that light section, so the
-       correct-for-the-section colour is wrong for the card underneath them.
-       Same shape as the .split-idx panel and the pricing card. The fix is the
-       same: any panel that keeps its own ground has to opt its text back. */
+    /* Lists and questions on dark cards inside light sections need their own text colors. */
     
     
     
@@ -1825,25 +1657,7 @@
     pre .muted, .term .muted { color: color-mix(in srgb, #FAFAF8 55%, #111114) !important; }
 
 
-    /* ══ THE OUTLIER SYSTEM, PORTED ═════════════════════════════════════════
-       Matthew: "Outlier is basically the bar... you can literally just copy how
-       we did it — the gradient, how it moves with the scrolling, how the page
-       slides in and out, the different colors to make it feel more textured."
-
-       Read from outlier-site/index.html rather than guessed from screenshots.
-       The finding that matters: OUTLIER HAS NO NEUTRAL GREYS. Every ground is
-       tinted — #070510, #0a0814, #0d0b18, #100d1c, #16122a, #1d1836 — and even
-       its white is #f3f1fa. Ours were dead neutral (#0B0B0C, #111114), which is
-       exactly why the page read flat however many bands it had. The tint IS the
-       texture; the alternation only separates.
-
-       Its accent is a five-step violet ramp (--v0..--v4) used four ways:
-       gradient text on headlines, low-opacity washes over surfaces, a glowing
-       divider rule, and a solid button. Ours is amber, because the mark is a
-       sunflower — the same structure, tied to the brand we actually have. This
-       is NOT the old #8a5a12 gold that read as a church: that was a muddy
-       mid-tone under serif type on cream. A saturated ramp used sparingly over
-       tinted near-black is the opposite thing. */
+    /* Tinted backgrounds give the page depth while a gold gradient marks headings, links and buttons. */
     :root{
       --a0:#FFE9B8; --a1:#FFD166; --a2:#F5B841; --a3:#D99A2B; --a4:#A8741C;
       --tint: 38;
@@ -1864,23 +1678,7 @@
       --ink-4:   #6B6355;   --line:  #E4DECF;    --line-2:#D3CAB5;
     }
 
-    /* ── COLOUR, WITHOUT REPAINTING ANYTHING ──────────────────────
-       Matthew, with two references: Lumen's pastel hero wash, and a page of bold
-       geometric colour. "brighten things up by changing the background, make it fun."
-
-       The move both references actually make is the one worth copying: THE COLOUR
-       IS IN THE AIR, NOT ON THE CONTROLS. Lumen's hero is a pink-to-blue wash and
-       its button is flat black. Colour is atmosphere; the thing you click stays
-       high-contrast.
-
-       So this is a background layer only. The gold ramp keeps every job it had —
-       buttons, badges, gradient headlines, focus rings — because those are the
-       elements where contrast is a requirement rather than a mood. Putting pink
-       and blue on THOSE would mean re-checking 27 contrast pairs I already fixed
-       once, in order to make the page harder to read.
-
-       Fixed to the viewport behind everything, so it costs one paint and does not
-       tile, move or reflow on scroll. Hidden from assistive tech and from print. */
+    /* The fixed color layer stays behind the page so button and text contrast comes from their own colors. */
     .sky { position: fixed; inset: 0; z-index: -1; pointer-events: none;
       background:
         radial-gradient(58% 44% at 14% 8%,  rgba(255,158,196,.34) 0%, rgba(255,158,196,0) 62%),
@@ -1890,20 +1688,7 @@
         radial-gradient(56% 44% at 6%  74%, rgba(150,232,214,.24) 0%, rgba(150,232,214,0) 66%),
         var(--bg);
     }
-    /* ⚠️ DARK GETS ITS OWN WASHES, NOT THE LIGHT ONES DIMMED.
-       The first version reused the light palette at opacity .32 and it read as a
-       muddy brown stain across the top right — Matthew: "fix the dark theme
-       background as well". Warm pastels do not dim over near-black, they turn to
-       dirt: pink+gold+blue at low alpha over #0C0A07 average out to sludge,
-       because the thing that makes them work on paper is the paper.
-
-       So dark gets deep, cool, saturated light SOURCES instead — indigo, violet,
-       teal — placed like lamps rather than spread like a wash, plus one warm ember
-       low on the right so it agrees with the gold accent ramp instead of fighting
-       it. Same idea, opposite physics.
-
-       This is the same error as reusing a preference key across a redesign, one
-       level down: one implementation serving two contexts that only look alike. */
+    /* The dark theme uses its own colors so the background stays clear over a dark base. */
     :root:not([data-theme="light"]) .sky {
       background:
         radial-gradient(48% 38% at 12% 4%,   rgba(88,101,242,.20) 0%, rgba(88,101,242,0) 68%),
@@ -1943,10 +1728,7 @@
         linear-gradient(168deg, color-mix(in srgb, var(--ink) 4%, transparent), transparent 44%) !important; }
     
 
-    /* 4. PER-ELEMENT REVEAL, the mechanism Matthew means by "slides in and out".
-          Outlier drives one .reveal rule from --rx/--ry/--rs so different
-          elements arrive from different distances and directions instead of the
-          whole page fading uniformly. */
+    /* A shared reveal rule lets each block set its own distance and direction. */
     .js .rise, .js .reveal, .js main#work article.product {
       opacity:0;
       transform: translate(var(--rx, 0), var(--ry, 34px)) scale(var(--rs, .985));
@@ -2045,14 +1827,7 @@
     
 
 
-    /* ── DRIFTING ORBS ──────────────────────────────────────────────────────
-       Read from outlier-site/index.html, not approximated: three radial orbs on
-       drift1/2/3 at 26s, 32s and 38s, ease-in-out infinite, each translating a
-       few vw and scaling 1.08–1.15. The CEO measured every site in the
-       portfolio and this was the only one with ZERO — which is the first thing
-       Matthew named: "the gradient — how it moves with the scrolling".
-       Amber instead of violet, and lower alpha, because our ground is warm
-       near-black rather than Outlier's deep indigo. */
+    /* Three low-opacity circles drift at different speeds to give the background slow movement. */
     .mesh { position: fixed; inset: 0; z-index: 0; pointer-events: none;
             overflow: hidden; contain: strict; }
     .mesh > i { position: absolute; display: block; border-radius: 50%;
@@ -2089,28 +1864,7 @@
       border-top: 1px solid var(--line); }
 
 
-    /* ══ TYPEFACES ══════════════════════════════════════════════════════════
-       Researched as of today rather than chosen by taste. What the research
-       ruled OUT mattered as much as what it ruled in: Poppins fatigue is real
-       in 2026 — it reads as default rather than chosen — and Inter is saturated
-       to the same point.
-
-       What we had was worse than either. --display was Didot / Bodoni /
-       Playfair, a high-contrast Victorian serif, which is precisely the "church
-       website" Matthew named on day one; --sans was -apple-system, which is not
-       a choice at all, it is the absence of one, and it is why the page read
-       generic no matter what else changed.
-
-       Space Grotesk for display and General Sans for body. Both are current
-       picks; neither is Outlier's pair. That last part is deliberate — Outlier
-       runs Clash Display + Satoshi, and a studio whose whole argument is that it
-       builds distinct products cannot ship its own site in its product's
-       clothes. Same quality bar, different voice.
-
-       SELF-HOSTED, latin subset only, 175K across eight files. Google served
-       twelve for Space Grotesk alone because it splits vietnamese and latin-ext
-       into separate faces — dead weight here. No third-party request, which
-       also keeps the privacy page honest. */
+    /* Self-hosted fonts use only the Latin subset to limit downloads. */
 @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/space-grotesk-400.woff2') format('woff2');}
 @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url('assets/fonts/space-grotesk-500.woff2') format('woff2');}
 @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url('assets/fonts/space-grotesk-600.woff2') format('woff2');}
@@ -2191,25 +1945,7 @@
        live site. Reverted to the measured-better state. */
 
 
-    /* ══ ONE CONTINUOUS GROUND ══════════════════════════════════════════════
-       Matthew: "i like the color but make the background flow through the whole
-       website so we dont see lines."
-
-       The lines were structural, not decorative. The orb layer is position:fixed
-       and already drifts behind the entire document — but every section painted
-       an OPAQUE background on top of it, so each band clipped the atmosphere at
-       its own edge and the seams read as rules across the page. The glowing
-       dividers I added made that worse by drawing the seam deliberately.
-
-       So the bands go translucent instead of opaque. The fixed orbs and the
-       page gradient now show through every section, which means the colour
-       carries across boundaries and the eye reads one surface. The alternation
-       survives as a tonal shift rather than a hard edge — enough to tell
-       sections apart, not enough to cut the page into slabs.
-
-       This does NOT undo the fix for "too much black": the warm tint and the
-       amber ramp are what solved that, and both stay. What is removed is the
-       hard edge between them. */
+    /* Translucent sections let the fixed background show through without a hard seam. */
 
     /* the atmosphere layer becomes the page's real ground */
     body { background: var(--bg); }
@@ -2353,14 +2089,7 @@
 
        The white background stays for the same reason it was added: the embed is
        light-themed and this page is dark, and we cannot restyle across origins. */
-    /* ⚠️ NO WHITE CARD. This was `background:#fff` with a border, and the comment
-       above said why: "the embed is light-themed and this page is dark". That
-       reason expired the moment the page became light by default, leaving a white
-       slab inside a bordered box inside a card — three nested rectangles around a
-       calendar. Matthew: "make it just the calendar part and not white
-       background, it looks bad."
-       The embed is now told its own background through the URL, so the frame and
-       the page agree and no container is needed to hide the seam. */
+    /* The booking frame gets its background color from the URL so it blends with the page. */
     .book-slot { width: 100%; max-width: 100%; overflow-x: auto;
       border-radius: 14px; background: transparent; }
     .book-slot .calendly-inline-widget { width: 100%; }
@@ -2440,11 +2169,6 @@
     .product-badge { color: color-mix(in srgb, var(--green) 82%, var(--ink)) !important; }
 
 
-    /* ── CONTRACTORS FIRST, 2026-09-24 (CEO work order) ─────────────────────
-       The site gets ~20 visits a month, so each visitor has to be able to tell
-       in five seconds that this is for their trade, and has to have a step to
-       take that is smaller than a call. Everything below is additive: nothing
-       above was restyled, and every colour is a token already defined. */
 
     /* The quiet proof line under the hero buttons. Each clause is already a
        written term on this page — fixed price (terms grid), days not months
@@ -2453,10 +2177,7 @@
     .hero-proofline { margin: var(--s5) 0 0; font-size: 0.88rem; line-height: 1.6;
       color: var(--ink-3); letter-spacing: -0.005em; }
 
-    /* OUR GUARANTEE IN THE FIRST SCREEN, 2026-10-14 (Matthew approved the three
-       promises as worded). The band is the existing .guarantee: tint, border,
-       radius and type all come from it. This only lays out what is inside:
-       one column on a phone, three across from 800px. No new colour, no new font. */
+    /* The guarantee uses the same styles as the package guarantee and switches from one column to three on wider screens. */
     .hero-guarantee { display: block; margin-top: var(--s6); }
     .hero-guarantee .eyebrow { margin-bottom: var(--s3); }
     .hero-guarantee-list { display: grid; gap: var(--s4); grid-template-columns: minmax(0, 1fr); }
@@ -2519,18 +2240,7 @@
     :root[data-theme="light"] .form-status.ok  { color: #17613f; }
     :root[data-theme="light"] .form-status.err { color: #9f2424; }
 
-    /* ⚠️ ON A PHONE THE ASSISTANT IS A 48px ROUND ICON, NOT A FULL-WIDTH BAR.
-       Same rule as the shared widget on the product sites (embed.js, CEO fix of
-       2026-09-24): a bar across the bottom of a 375px screen sits on whatever
-       call to action is there, and this page now has three buttons and a form
-       in its first two screens. The label is hidden under 640px and the button
-       keeps aria-label="Ask a question", so its name does not depend on text
-       that is not displayed.
-       ⚠️ AND THE EMPTY PART OF THE BOX MUST NOT EAT TAPS. Under 520px #kc-agent
-       spans the width (left and right are both set, so the open panel can be
-       full width). With a 48px button inside it, the rest of that box is
-       invisible — and without pointer-events:none it would still swallow a tap
-       meant for the submit button underneath it. */
+    /* A small button keeps phone controls clear and the empty part of its wrapper lets taps reach the page below. */
     @media (max-width: 640px) {
       #kc-agent { pointer-events: none; }
       #kc-agent > * { pointer-events: auto; }
@@ -2539,15 +2249,7 @@
       #kc-agent-toggle .kc-agent-label { display: none; }
     }
 
-    /* ── A LITTLE MORE ALIVE, 2026-10-09 ────────────────────────────────────
-       Matthew: "honestly bookbreaker looks great, make every site just a little
-       bit better". Five touches taken from bookbreaker.bet, kept light and warm:
-       a glow from the top of the hero, the gradient on the headline's key words,
-       buttons that glow, cards that lift into a warm ring, and a frosted nav that
-       also frosts on older iPhones. Nothing new moves: the card lift is the
-       existing one, which reduced motion already turns off. Contrast measured over the
-       strongest part of the glow: body text keeps AA, and the key words stay at
-       4.2:1 or better (large text needs 3). */
+    /* The hero glow, heading gradient, button glow, card lift and frosted nav use the existing color and motion settings. */
 
     /* 1. Glow from the top of the hero. A pseudo-element, because
           `body > header` has its background-image forced to none above. */
@@ -2625,18 +2327,7 @@
   <script>
     (function(){
       try {
-        /* ⚠️ VERSIONED KEY — 'kc-theme-2', not 'theme'.
-           Changing the DEFAULT does nothing for anyone who has already been here.
-           The old key was written the moment a visitor touched the toggle, and it
-           was also written for everyone during the period when dark WAS the
-           default — so after switching the default to light, every returning
-           visitor still got dark and the redesign was invisible to exactly the
-           people most likely to come back. Matthew included: "the background still
-           looks the same."
-           A stored preference is a preference about a design that no longer
-           exists, so the key is versioned and the old one is ignored once. Bump
-           the number again the next time the default meaningfully changes; do not
-           reuse a key across a redesign. */
+        /* A versioned storage key lets a new default take effect for returning visitors. */
         var t = localStorage.getItem('kc-theme-2');
         /* LIGHT unless the visitor has chosen otherwise. Changed 2026-08-24.
 
@@ -2655,27 +2346,8 @@
            made the default.
 
            The toggle still works and still persists. */
-          /* DARK by default again, 2026-08-26, on Matthew's instruction:
-               "flip it to night theme". The light-mode reasoning below stays on
-               record and is not wrong — it is an argument about which reader this
-               page is for, and that is his call, not something measurable.
-
-               ⚠️ WHAT IS MEASURABLE is in the note below by example: THE
-               NON-DEFAULT THEME ROTS. When dark was the default, light mode had
-               its headline gradient at 1.75:1 — the largest words on the page,
-               nearly invisible, unnoticed until someone switched. Flipping the
-               default does not fix a theme, it only changes which one decays
-               unseen. e2e/contrast.spec.ts measures BOTH on every run. */
-            /* LIGHT again, 2026-08-26 (later the same day), on Matthew's
-                 instruction: "brighten things up by changing the background, make
-                 it fun like these" — attached to two references that are both
-                 light. This REVERSES his own earlier instruction the same day
-                 ("flip it to night theme"), which is worth recording rather than
-                 quietly overwriting: both are his call, the newer one wins, and
-                 the toggle still switches in one click either way.
-                 What changed alongside it is that the brightness now comes from a
-                 pastel .sky layer rather than from bare paper — "dark" and "flat"
-                 were never the same complaint. */
+          /* Check contrast in both themes so switching themes keeps text readable. */
+            /* The page starts in light mode unless the visitor has a saved choice. */
               if (!t) t = 'light';
         document.documentElement.setAttribute('data-theme', t);
       } catch(e){}
@@ -2724,11 +2396,6 @@
     <div class="glow glow-b" aria-hidden="true"></div>
     <div class="wrap">
       <div class="reveal">
-        <!-- REPOSITIONED TO CONTRACTORS, 2026-09-24 (CEO work order). The headline
-             used to be about speed ("Websites built in days, not months") and the
-             kicker listed AI automation first; nothing in the first screen said who
-             the site is for. The trades are named now, and the price and the written
-             launch date moved into the subhead, where the old line already put them. -->
         <div class="eyebrow">Contractor websites · Local SEO · Grand Rapids, MI</div>
         <h1>Contractor websites built to <em>get the phone ringing</em>.</h1>
         <!-- 69 words became 21. The old subhead did three jobs at once — what the business
@@ -2754,11 +2421,7 @@
           <a href="#free-check" class="btn btn-ghost">Free website check</a>
         </div>
         <p class="hero-proofline">Fixed price in writing · Live in days, not months · The domain is yours</p>
-        <!-- OUR GUARANTEE, 2026-10-14. The three promises as Matthew approved them. Each one is
-             already published: the rework line in the packages guarantee, the written date in
-             the hero subhead and the terms grid, the refund in section 8 of
-             legal/agreements/project-agreement.md and on the service pages. The price line
-             repeats the two package prices from the cards below and links to them. -->
+        <!-- The hero repeats the guarantee and prices from the package section. -->
         <div class="guarantee hero-guarantee" role="group" aria-labelledby="guarantee-h">
           <div class="eyebrow" id="guarantee-h">Our guarantee</div>
           <div class="hero-guarantee-list">
@@ -2828,14 +2491,7 @@
     </div>
   </header>
 
-  <!-- FREE WEBSITE CHECK, 2026-09-24 (CEO work order).
-       The step below a call: a web address and a phone or email, nothing else.
-       ⚠️ "2 BUSINESS DAYS" IS THE PROMISE AND IT IS A PERSON'S PROMISE. Matthew
-       reads each site by hand; do not shorten it here, in the success message or in
-       the article box, without him agreeing a faster turnaround.
-       The hidden fields are copied from #contactForm exactly — same Web3Forms
-       endpoint, same public access key — apart from the subject, so these arrive in
-       the same inbox under their own subject line. -->
+  <!-- The free check uses the contact form service with a distinct subject so both forms reach the same inbox. -->
   <section id="free-check">
     <div class="wrap">
       <div class="fc-grid">
@@ -3077,10 +2733,7 @@
         <div class="product-visual">
           <div class="mockup">
             <div class="mockup-bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span>outlier.host</span></div>
-            <!-- A dated STILL, not the recording (2026-09-24, CEO). The recording showed "macOS 12" and "No seat cap, no countdown"
-                 after Outlier moved to macOS 26 and a 25-buyer founding offer; a video cannot be corrected,
-                 only re-shot. Taken from the live outlier.host on 2026-09-24 with the founding bar closed (it carries a
-                 live seat count). ⚠️ Re-shoot it when Outlier's price or requirements change. -->
+            <!-- Refresh the screenshot when the price or system requirements change. -->
             <div class="mockup-scroll"><img class="shot" src="/assets/outlier-home-2026-09-24.webp" width="1600" height="1002" alt="The outlier.host homepage, captured 24 September 2026" loading="lazy" decoding="async"></div>
           </div>
         </div>
@@ -3105,10 +2758,7 @@
         <div class="product-visual">
           <div class="mockup">
             <div class="mockup-bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span>crispvideo.app</span></div>
-            <!-- A dated STILL, not the recording (2026-09-24, CEO). The recording showed "macOS 12"
-                 after Crisp moved to macOS 26 and a 25-buyer founding offer; a video cannot be corrected,
-                 only re-shot. Taken from the live crispvideo.app on 2026-09-24 with the founding bar closed (it carries a
-                 live seat count). ⚠️ Re-shoot it when Crisp's price or requirements change. -->
+            <!-- Refresh the screenshot when the price or system requirements change. -->
             <div class="mockup-scroll"><img class="shot" src="/assets/crisp-home-2026-09-24.webp" width="1600" height="1002" alt="The crispvideo.app homepage, captured 24 September 2026" loading="lazy" decoding="async"></div>
           </div>
         </div>
@@ -3391,13 +3041,7 @@
       </div>
       <p class="pricing-note"><strong>Introductory pricing</strong> while we build our West Michigan client roster, locked in for clients who start now. Prices are starting points and depend on scope; you always get a fixed quote before any work begins.</p>
 
-      <!-- ⚠️ THE SINGLE BIGGEST SOURCE OF SCOPE DISPUTES IS WHAT NOBODY WROTE DOWN.
-           Matthew's own words for why this block exists: "if you told me to make a
-           website and saas product for 2500 that could mean alot of things". A price
-           without a boundary is not a price. Every line below is a commitment he has
-           confirmed, not a default I chose — copy included, photos and logo yours,
-           three rounds, 50/50 negotiable. Do not soften any of them without asking
-           him: they are the terms, not marketing. -->
+      <!-- The terms sit next to the price so readers can see what the price covers. -->
       <!-- ⚠️ DELIBERATELY NOT A SIXTH CARD IN THE GRID ABOVE. The research on
            tiered pricing is consistent that three is the sweet spot and past four
            you get decision paralysis; the grid is already at five. This is not a
@@ -3728,14 +3372,7 @@
         <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
 
         <div class="or-line"><span>OR SKIP THE FORM</span></div>
-        <!-- THREE WAYS, NONE OF THEM PREFERRED. Matthew: "allow people to text and
-             email me too, sometimes calling is a blocker". A booking link is the
-             lowest-friction option only for people who are comfortable being on a
-             call; for everyone else it IS the friction, and a page offering one
-             route loses whoever that route does not suit.
-             The email was previously a <span> — plain text, not a link — so the
-             one contact method that asks least of a person was the one that
-             required selecting and copying it by hand. -->
+        <!-- Booking, text and email each have a direct link so readers can use the method they prefer. -->
         <div class="reach">
           <a class="reach-card" href="sms:+16163201280">
             <b>Text me</b>
@@ -3827,9 +3464,7 @@
      * digit number under the name. It is not a secret; it ships in client JS
      * by design and is visible to anyone who views source.
      */
-    /* 2026-11-06: Matthew chose to remove the Meta pixel from every Kerr & Company site
-     * (no consent popup, 1 Facebook visit in 30 days). Held empty, so the loader below
-     * returns before anything is requested from Meta. legal/privacy.html says so. */
+    /* An empty pixel ID keeps the loader from requesting anything from Meta. */
     var META_PIXEL_ID = '';
 
     /* One id per conversion, shared by the browser pixel and (later) the
@@ -4027,10 +3662,7 @@
       });
     })();
 
-    // TWO-WAY, which is what Matthew means by "appearing and disappearing both
-// ways like outlier": unobserve() turns a reveal into a one-shot that fills
-// in once and then sits there forever. Keeping the element observed and
-// toggling the class means scrolling back up replays it.
+    // Keep observing the elements so their reveal can replay when they come back into view.
 const io = new IntersectionObserver((es)=>{es.forEach(e=>{e.target.classList.toggle('in', e.isIntersecting);});},{threshold:0.08,rootMargin:'0px 0px -8% 0px'});
     document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 document.querySelectorAll('main#work article.product').forEach(el=>io.observe(el));
@@ -4183,30 +3815,7 @@ document.querySelectorAll('main#work article.product').forEach(el=>io.observe(el
 
 
 <script>
-/* BOOKING — Calendly since 2026-08-24.
- *
- * WAS a Google Calendar appointment schedule. Matthew moved to Calendly and
- * supplied the embed. Swapped rather than added: two booking widgets on one
- * page is two sources of truth for when someone can be called.
- *
- * ⚠️ THE SLUG SAYS 30min AND THE EVENT IS 20 MINUTES. Calendly keeps the
- * original slug when an event is renamed, so the URL is not evidence of
- * duration. Rendered the live page before touching any copy: it reads
- * "20 Minute Meeting with Matthew Kerr / 20 min". The site's five
- * "20-minute call" strings are therefore CORRECT and were left alone — had I
- * trusted the URL I would have rewritten five true sentences into false ones.
- *
- * ⚠️ THIS ONE LOADS A THIRD-PARTY SCRIPT, WHICH THE IFRAME DID NOT.
- * assets.calendly.com executes on the page and Calendly sets its own cookies.
- * /legal/privacy.html enumerates every third party by name, so it is updated in
- * THIS commit — the ordering rule this portfolio does not bend. (The Google
- * Calendar embed it replaces was never disclosed there at all; that gap closes
- * with the same edit.)
- *
- * Kept from the old implementation: the widget is injected rather than inlined,
- * so if the script does not load the email fallback stays exactly as served and
- * nothing claims to be a booking form that is not one.
- */
+/* Load the booking widget on demand so the email link stays available if the widget fails. */
 /* ⚠️ EVERY ONE OF THESE PARAMETERS IS LOAD-BEARING — do not "tidy" them.
  *
  *   hide_event_type_details=1  drops the duplicate "20 minute meeting" panel;
@@ -4384,18 +3993,7 @@ var BOOKING_URL = 'https://calendly.com/admin-kerrandcompanyholdings/30min'
 })();
 </script>
 
-  <!-- ── ANSWER-NOW ASSISTANT ────────────────────────────────────────────────
-       Measured 2026-08-25: a lead answered within five minutes is 21x more likely
-       to qualify than one answered at thirty (MIT/InsideSales), 78% of buyers buy
-       from whoever replies FIRST, the average B2B reply takes 42 hours, and over
-       half of contractors take five days or more. This page already promises a
-       personal reply within one business day — better than that average, and still
-       slower than anyone answering right now.
-
-       It answers from facts SCRAPED OFF THIS RENDERED PAGE, so it cannot quote a
-       price the page does not show. It will not agree a discount, a deadline or a
-       term — those are Matthew's, on the call — and every path ends at booking.
-       The assistant uses Cloudflare Workers AI. -->
+  <!-- The assistant uses facts from the page and sends requests for new prices, dates or terms to booking. -->
   <div id="kc-agent" hidden>
     <button id="kc-agent-toggle" type="button" aria-expanded="false" aria-controls="kc-agent-panel" aria-label="Ask a question">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
