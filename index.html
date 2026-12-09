@@ -1357,7 +1357,7 @@
       /* --ink-4 was #8a8075: 3.37:1 against --bg-2 #f3efe6, which fails WCAG
          AA (4.5) and also the 3.0 floor that applies to icons. Darkened to
          4.60:1; --ink-3 stays 5.27 so the ladder holds. Found by
-         ops/bin/contrast-gate.py, written after four of seven sites in the
+         a contrast check written after four of seven sites in the
          portfolio failed the same way — always on the smallest text. */
       --ink: #111114; --ink-2: #43434A; --ink-3: #5E5E66; --ink-4: #66666E;
       --accent: #111114; --accent-2: #111114; --accent-soft: rgba(17,17,20,0.10);
@@ -1461,8 +1461,8 @@
    untouched, so nothing below ~850px viewport changes at all.
    3.4rem = 54.4px, near the top of the band — this is a direct-response
    services page and can carry more weight than the holding-company page at
-   43.2px. Guarded by ops/bin/hero-scale-gate.py, which measures the RENDERED
-   size in a browser because grep reports a clamp's maximum, not its result. */
+   43.2px. A browser check measures the RENDERED
+   size because the clamp maximum alone gives only the upper limit. */
 .hero h1 { font-size: clamp(2.3rem, 6.4vw, 3.4rem); }
 .section-title,
 .contact-card h2,

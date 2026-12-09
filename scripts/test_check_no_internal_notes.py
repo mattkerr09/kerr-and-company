@@ -37,10 +37,10 @@ class CheckNoInternalNotesTest(unittest.TestCase):
             page = root / "index.html"
             line = page.read_bytes().count(b"\n") + 1
             with page.open("ab") as source:
-                source.write(b"<!-- HANDOFF -->\n")
+                source.write(b"<!-- HANDOFF -->\n<!-- ops/search/example.json -->\n")
             result = run_check(root)
             self.assertEqual(result.returncode, 1, result.stderr)
-            self.assertEqual(result.stdout.splitlines(), [f"index.html:{line}"])
+            self.assertEqual(result.stdout.splitlines(), [f"index.html:{line}", f"index.html:{line + 1}"])
 
     def test_real_site(self):
         result = run_check(ROOT)

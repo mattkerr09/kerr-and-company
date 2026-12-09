@@ -10,6 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 MARKERS = (
     b"~/ops", b"/Users/matthewkerr", b"kerr-ops", b"launch/ORG", b"HANDOFF", b"the CEO chat",
+    b"ops/bin/", b"ops/search/", b"ops/lead-agent", b"ops/facts", b"ops/launch/", b"ops/qa/", b"ops/codex/",
 )
 TEXT_EXT = {".html", ".txt", ".xml", ".json", ".js", ".mjs", ".css", ".webmanifest", ".svg", ".csv"}
 
