@@ -29,6 +29,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Check public files for internal notes
+        run: python3 -I scripts/check_no_internal_notes.py
       - name: Stage public files only
         run: python3 scripts/stage_public.py _site
       - uses: actions/configure-pages@v5
