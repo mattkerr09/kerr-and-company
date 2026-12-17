@@ -120,6 +120,7 @@
     </ul>
     <a href="/#contact" class="nav-cta">Get in touch</a>
   </nav>
+<main id="main">
 
   <div class="wrap">
     <div class="crumb"><a href="/">Home</a> / <a href="/articles/">Articles</a> / Does a contractor site need a contact form?</div>
@@ -157,7 +158,7 @@
 
     <p>On 16 September 2026 I fetched the home page of each of the 40 businesses in our <a href="/articles/what-top-ranked-grand-rapids-trade-websites-have-in-common.html">15 September sweep</a> (the top ten map-pack results for plumber, roofer, HVAC and electrician in Grand Rapids) with curl, and read the HTML. A lead form is a <code>&lt;form&gt;</code> with at least two visible fields, so search boxes and one-field newsletter boxes do not count. The field count is the visible inputs, text areas and drop-downs in the site’s largest form, leaving out hidden fields, submit buttons, checkboxes and radio buttons. A contact link is any link whose address contains “contact”; phone and email links are <code>tel:</code> and <code>mailto:</code> as written. One electrical site did not answer, so the count is 39. The raw file is in the receipts.</p>
 
-    <table class="datatable">
+    <table aria-label="The measurement: 39 home pages, four ways to reach a business" class="datatable">
       <thead><tr><th>Trade (top ten map results, Grand Rapids, read 16 Sep 2026)</th><th>Sites read</th><th>Lead form on the home page</th><th>Link to a contact page</th><th>Tap-to-call link</th><th>Email link</th></tr></thead>
       <tbody>
         <tr><td>Plumbers</td><td>10</td><td>6</td><td>7</td><td>9</td><td>2</td></tr>
@@ -170,7 +171,7 @@
 
     <p>Twenty-one of the 23 forms sit next to a tap-to-call link; the two sites with a form and no phone link are Grand Rapids Plumbing and Melvin Belk Roofing. Thirteen sites have no form on the home page but link to a contact page, which is the same offer one tap further away. Three sites offer none of the four routes in the HTML a crawler receives: Webb Electric prints its number as plain text, which a phone cannot dial with a thumb; Trident Roof Solutions and Veenkamp Roofing and Siding show no phone number, no form and not even the word “contact”, which usually means the page is drawn by JavaScript after it loads. A visitor with scripts on may see a full page, and a crawler sees a blank one. That is a finding about those two sites, not about forms: <a href="/articles/does-website-speed-matter-for-a-local-business.html">a page that ships empty and fills itself in</a> is also the slowest kind.</p>
 
-    <table class="datatable">
+    <table aria-label="The measurement: 39 home pages, four ways to reach a business" class="datatable">
       <thead><tr><th>Fields in the home-page lead form (23 sites, read 16 Sep 2026)</th><th>Sites</th></tr></thead>
       <tbody>
         <tr><td>4 fields</td><td>2</td></tr>
@@ -196,7 +197,7 @@
 
     <h2>Verdict: what belongs on a contractor’s contact form</h2>
 
-    <table class="datatable">
+    <table aria-label="Verdict: what belongs on a contractor’s contact form" class="datatable">
       <thead><tr><th>Element</th><th>What the 39 top-ranked sites do</th><th>Verdict</th></tr></thead>
       <tbody>
         <tr><td class="hi">Tap-to-call link at the top of the page</td><td class="hi">32 of 39</td><td class="hi">Yes, first. The form sits under it, never instead of it.</td></tr>
@@ -280,6 +281,7 @@
     </div>
   </section>
 
+</main>
 <footer>
     <span>© 2026 Kerr &amp; Company LLC · Grand Rapids, MI</span>
     <div class="fr">

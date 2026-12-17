@@ -120,6 +120,7 @@
     </ul>
     <a href="/#contact" class="nav-cta">Get in touch</a>
   </nav>
+<main id="main">
 
   <div class="wrap">
     <div class="crumb"><a href="/">Home</a> / <a href="/articles/">Articles</a> / Should a contractor site show reviews?</div>
@@ -157,7 +158,7 @@
 
     <p>On 16 September 2026 I fetched the home page of each of the 40 businesses in our <a href="/articles/what-top-ranked-grand-rapids-trade-websites-have-in-common.html">15 September sweep</a> (the top ten map-pack results for plumber, roofer, HVAC and electrician in Grand Rapids) with curl, the same way a crawler does, and read the HTML for five signals: a third-party review widget script or class (Trustindex, Elfsight, NiceJob, Podium, Rize and the like), a printed star figure next to the word stars, rating or reviews, a printed review count, testimonial copy (a testimonials heading or a “what our customers say” section), and an AggregateRating or Review object in the page’s JSON-LD. I also recorded whether the page links out to its Google reviews. One electrical site did not answer, so the count is 39. The raw file is in the receipts.</p>
 
-    <table class="datatable">
+    <table aria-label="The measurement: 39 home pages, five ways to show a review" class="datatable">
       <thead><tr><th>How the home page shows reviews (read 16 Sep 2026)</th><th>Sites</th><th>Of 39</th></tr></thead>
       <tbody>
         <tr><td>Live widget pulling in Google or other reviews</td><td>9</td><td>23%</td></tr>
@@ -173,7 +174,7 @@
       </tbody>
     </table>
 
-    <table class="datatable">
+    <table aria-label="The measurement: 39 home pages, five ways to show a review" class="datatable">
       <thead><tr><th>Trade (top ten map results, Grand Rapids)</th><th>Sites read</th><th>Reviews shown on the page</th><th>Link to Google reviews</th><th>Shown or linked</th></tr></thead>
       <tbody>
         <tr><td>Plumbers</td><td>10</td><td>9</td><td>7</td><td>10</td></tr>
@@ -204,7 +205,7 @@
 
     <h2>Verdict: how to show reviews on a contractor website</h2>
 
-    <table class="datatable">
+    <table aria-label="Verdict: how to show reviews on a contractor website" class="datatable">
       <thead><tr><th>Approach</th><th>What the 39 top-ranked sites do</th><th>Verdict</th></tr></thead>
       <tbody>
         <tr><td>A live widget pulling your Google reviews onto the page</td><td>9 of 39</td><td>Yes. It shows what Google shows, updates itself, and cannot be accused of filtering. Do not expect stars in search results from it.</td></tr>
@@ -287,6 +288,7 @@
     </div>
   </section>
 
+</main>
 <footer>
     <span>© 2026 Kerr &amp; Company LLC · Grand Rapids, MI</span>
     <div class="fr">

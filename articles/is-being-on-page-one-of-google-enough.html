@@ -120,6 +120,7 @@
     </ul>
     <a href="/#contact" class="nav-cta">Get in touch</a>
   </nav>
+<main id="main">
 
   <div class="wrap">
     <div class="crumb"><a href="/">Home</a> / <a href="/articles/">Articles</a> / Is page one enough?</div>
@@ -157,7 +158,7 @@
 
     <p>On 16 September 2026 I read every query row Google Search Console holds for the eight properties Kerr &amp; Company owns (this site, the studio’s products and two smaller sites) for the 90 days ending 14 September 2026 (the console lags two to three days), by the Search Analytics API with the query dimension and a 5,000-row limit. Each row is one query with its clicks, impressions and average position. Rows were then grouped by that average position. The raw pull is in the receipts.</p>
 
-    <table class="datatable">
+    <table aria-label="The measurement: eight sites, 1,170 queries, 90 days" class="datatable">
       <thead><tr><th>Average position (90 days to 14 Sep 2026)</th><th>Queries</th><th>Impressions</th><th>Clicks</th><th>Click rate</th></tr></thead>
       <tbody>
         <tr><td>1 to 3</td><td>33</td><td>47</td><td>0</td><td>0.0% (too few impressions to read)</td></tr>
@@ -171,7 +172,7 @@
 
     <p>Three things in that table. First, 218 queries averaged inside page one, with 3,275 impressions between them, and they produced nine clicks. Second, the queries that did click at page-one positions were mostly people looking for us by name (“kerr and company” at position 4.8 took 2 clicks from 8 impressions, a product’s download query at 8.1 took 1 from 173), while the non-brand queries with the most page-one impressions took none: one at an average position of 7.0 with 375 impressions, three related ones at 8.9 to 9.8 with 413 to 452 impressions each, all zero. Third, positions 11 to 20 out-clicked positions 4 to 10 on rate, which on 306 impressions is noise, and is the point: the difference between the bottom of page one and the top of page two is not the cliff the pitch implies. The cliff is between the top three and everything else, and on our data the top three barely exists yet.</p>
 
-    <table class="datatable">
+    <table aria-label="The measurement: eight sites, 1,170 queries, 90 days" class="datatable">
       <thead><tr><th>Property (90 days to 14 Sep 2026)</th><th>Queries</th><th>Impressions</th><th>Clicks</th><th>Queries averaging inside page one</th></tr></thead>
       <tbody>
         <tr><td>outlier.host</td><td>526</td><td>3,904</td><td>10</td><td>183</td></tr>
@@ -209,7 +210,7 @@
 
     <h2>What to ask instead of “will we be on page one?”</h2>
 
-    <table class="datatable">
+    <table aria-label="What to ask instead of “will we be on page one?”" class="datatable">
       <thead><tr><th>What you are told</th><th>Ask</th><th>What a good answer looks like</th></tr></thead>
       <tbody>
         <tr><td>“We’ll get you on page one”</td><td>For which queries, at what position, and what does Google show above that position today?</td><td>A named list of queries, a target of the top three or the map pack, and a screenshot of the page as it is now</td></tr>
@@ -288,6 +289,7 @@
     </div>
   </section>
 
+</main>
 <footer>
     <span>© 2026 Kerr &amp; Company LLC · Grand Rapids, MI</span>
     <div class="fr">

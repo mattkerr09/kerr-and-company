@@ -120,6 +120,7 @@
     </ul>
     <a href="/#contact" class="nav-cta">Get in touch</a>
   </nav>
+<main id="main">
 
   <div class="wrap">
     <div class="crumb"><a href="/">Home</a> / <a href="/articles/">Articles</a> / What should a dental website have?</div>
@@ -159,7 +160,7 @@
 
     <p>I fetched each homepage with curl, the way a search crawler or an AI engine reads it, and tested the HTML for the signals in the table. Two are dental: whether the page mentions new patients, and whether it mentions insurance. The rest are the ones I test on every trade’s sites, each described in the table exactly as the test reads it. A test counts words, not meaning, so I fetched every page a second time the same day and read what each test had matched. The second read matched every count, and the splits below come from that hand reading. The raw files are in the receipts.</p>
 
-    <table class="datatable">
+    <table aria-label="The measurement: 61 practices, 7 towns, one homepage each" class="datatable">
       <thead><tr><th>What the homepage has (55 dentist sites, read 23 Sep 2026)</th><th>Sites</th><th>Of 55</th></tr></thead>
       <tbody>
         <tr><td>HTTPS</td><td>55</td><td>100%</td></tr>
@@ -181,7 +182,7 @@
       </tbody>
     </table>
 
-    <table class="datatable">
+    <table aria-label="The measurement: 61 practices, 7 towns, one homepage each" class="datatable">
       <thead><tr><th>Town (23 Sep 2026)</th><th>Sites read</th><th>Asks for appointment</th><th>Tap-to-call</th><th>New patients</th><th>Insurance</th><th>Schema</th><th>Reviews</th><th>FAQ</th></tr></thead>
       <tbody>
         <tr><td>Grand Rapids</td><td>7</td><td>5</td><td>6</td><td>5</td><td>3</td><td>3</td><td>2</td><td>0</td></tr>
@@ -233,7 +234,7 @@
 
     <h2>Verdict: what a dental website should have</h2>
 
-    <table class="datatable">
+    <table aria-label="Verdict: what a dental website should have" class="datatable">
       <thead><tr><th>Element</th><th>West Michigan dentists (of 55)</th><th>Verdict</th></tr></thead>
       <tbody>
         <tr><td>HTTPS and a phone-ready layout</td><td>55 and 55</td><td>Table stakes. Missing either puts you behind every practice nearby.</td></tr>
@@ -350,6 +351,7 @@
     </div>
   </section>
 
+</main>
 <footer>
     <span>© 2026 Kerr &amp; Company LLC · Grand Rapids, MI</span>
     <div class="fr">

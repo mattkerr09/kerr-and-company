@@ -120,6 +120,7 @@
     </ul>
     <a href="/#contact" class="nav-cta">Get in touch</a>
   </nav>
+<main id="main">
 
   <div class="wrap">
     <div class="crumb"><a href="/">Home</a> / <a href="/articles/">Articles</a> / Should a site block AI crawlers?</div>
@@ -157,7 +158,7 @@
 
     <p>On 16 September 2026 I fetched <code>/robots.txt</code> for each of the 40 businesses in our <a href="/articles/what-top-ranked-grand-rapids-trade-websites-have-in-common.html">15 September map-pack sweep</a>: the top ten local results for plumber, roofer, HVAC and electrician in Grand Rapids. A file counts when the server answers 200 with at least one <code>User-agent</code> line. A bot counts as blocked when its own named group contains <code>Disallow: /</code>; I also checked whether the wildcard group blocks everything. The 22 agents checked: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, anthropic-ai, Google-Extended, PerplexityBot, Perplexity-User, CCBot, Bytespider, Applebot-Extended, Amazonbot, meta-externalagent, cohere-ai, Diffbot, omgili, YouBot, DuckAssistBot, MistralAI-User and Ai2Bot.</p>
 
-    <table class="datatable">
+    <table aria-label="The measurement: 40 robots.txt files, 22 AI user agents" class="datatable">
       <thead><tr><th>Trade (top ten map results, Grand Rapids, read 16 Sep 2026)</th><th>Sites</th><th>Have a robots.txt</th><th>Name an AI crawler</th><th>Block an AI crawler</th></tr></thead>
       <tbody>
         <tr><td>Plumbers</td><td>10</td><td>8</td><td>1</td><td>0</td></tr>
@@ -176,7 +177,7 @@
 
     <p>The confusion in the page-one blogs comes from treating “AI crawlers” as one thing. The vendors publish separate agents for separate jobs, and what a block costs you depends entirely on which one you name. All quotes below were read on 16 September 2026 from the pages in the receipts.</p>
 
-    <table class="datatable">
+    <table aria-label="What each bot does, in its owner’s words" class="datatable">
       <thead><tr><th>Agent</th><th>Owner</th><th>What it is for (owner’s words)</th><th>What blocking it does (owner’s words)</th></tr></thead>
       <tbody>
         <tr><td>GPTBot</td><td>OpenAI</td><td>“used to make our generative AI foundation models more useful and safe”</td><td>“Disallowing GPTBot indicates a site’s content should not be used in training generative AI foundation models.” Search is a separate setting.</td></tr>
@@ -197,7 +198,7 @@
 
     <p>Kerr &amp; Company runs Plausible analytics on this site and on the studio’s products, so the referral question has a first-hand answer. Read on 15 September 2026 for the previous 30 days:</p>
 
-    <table class="datatable">
+    <table aria-label="What an AI engine actually sends: our own numbers" class="datatable">
       <thead><tr><th>Site (30 days to 15 Sep 2026, Plausible)</th><th>Visitors</th><th>Referred by ChatGPT</th><th>Share</th></tr></thead>
       <tbody>
         <tr><td class="hi">crispvideo.app (a Mac video app)</td><td class="hi">94</td><td class="hi">57</td><td class="hi">61%</td></tr>
@@ -235,7 +236,7 @@ Disallow: /</code></pre>
 
     <h2>Verdict: what to do with AI crawlers on a local business site</h2>
 
-    <table class="datatable">
+    <table aria-label="Verdict: what to do with AI crawlers on a local business site" class="datatable">
       <thead><tr><th>Option</th><th>What happens, per the owners’ documentation</th><th>For a local trade</th></tr></thead>
       <tbody>
         <tr><td class="hi">Allow everything, what 36 of 36 top-ranked Grand Rapids files do</td><td class="hi">Eligible for ChatGPT search, Claude, Perplexity and Gemini answers; content may also be used for training</td><td class="hi">Yes. Being named is the point of the site.</td></tr>
@@ -313,6 +314,7 @@ Disallow: /</code></pre>
     </div>
   </section>
 
+</main>
 <footer>
     <span>© 2026 Kerr &amp; Company LLC · Grand Rapids, MI</span>
     <div class="fr">

@@ -128,6 +128,7 @@
     </ul>
     <a href="/#contact" class="nav-cta">Get in touch</a>
   </nav>
+<main id="main">
 
   <div class="wrap">
     <div class="crumb"><a href="/">Home</a> / <a href="/articles/">Articles</a> / Does speed matter</div>
@@ -173,7 +174,7 @@
 
     <p>Ranked from fastest to slowest. "Mobile score" is Lighthouse's performance score out of 100. "Main content" is largest contentful paint, the moment the biggest thing on the first screen has appeared. "Weight" is everything the page downloaded, as Lighthouse reports it; we round it to megabytes in the text.</p>
 
-    <table class="datatable">
+    <table aria-label="What ten Grand Rapids contractor sites scored" class="datatable">
       <thead><tr><th>Rank</th><th>Mobile score</th><th>Main content shown</th><th>Weight</th></tr></thead>
       <tbody>
         <tr><td>1</td><td class="hi">99</td><td>1.3 s</td><td>1,236 KiB</td></tr>
@@ -215,7 +216,7 @@
 
     <p>The fix was a few lines of code that leave the widget alone until the booking section is about to scroll into view, and only then fetch it. Nothing visible changed for the visitor except that the calendar now appears a moment after they scroll to it. We ran Lighthouse again the same morning.</p>
 
-    <table class="datatable">
+    <table aria-label="What it looked like on our own site: 74 to 98 in a morning" class="datatable">
       <thead><tr><th>Page</th><th>Mobile score</th><th>Main content shown</th><th>Weight</th></tr></thead>
       <tbody>
         <tr><td>Home, before: Lighthouse, 04:21 UTC</td><td>56</td><td>19.4 s</td><td>3,777 KiB</td></tr>
@@ -313,7 +314,8 @@
     </div>
   </section>
 
-  <footer>
+  </main>
+<footer>
     <span>© 2026 Kerr &amp; Company LLC · Grand Rapids, MI</span>
     <div class="fr">
       <a href="/">Home</a>
