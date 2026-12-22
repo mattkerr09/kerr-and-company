@@ -55,8 +55,8 @@ Kerr & Company is Matthew Kerr. The person you talk to is the person who builds 
 
 ## More from Kerr & Company
 
-- [Outlier](https://outlier.host/): private, offline AI for your Mac
-- [Crisp Video](https://crispvideo.app/): restore and upscale video offline on your Mac
-- [Docket SEO](https://docketseo.app/): website audits that rank what to fix first
-- [AdPlaybook](https://adplaybook.app/): ad copy within every platform's limits
-- [BookBreaker](https://bookbreaker.bet/): free arbitrage and +EV betting app for Mac
+- [Outlier](https://outlier.host/): private AI chat and coding assistant that runs on your own Mac or Windows PC
+- [Crisp Video](https://crispvideo.app/): restore and upscale old video offline on Mac and Windows
+- [Check Engine SEO](https://checkengineseo.com/): SEO audit app for Mac and Windows that puts the fixes in order
+- [Card Lifeboat](https://cardlifeboat.com/): get deleted photos back from a memory card or USB stick, on Mac and Windows
+- [Grid Hound](https://gridhound.app/): plan and print land-nav lanes on Mac and Windows
